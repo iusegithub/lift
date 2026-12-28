@@ -32,6 +32,16 @@ $('count').addEventListener('change',()=>{countAloud=$('count').checked;save()})
 $('volume').addEventListener('input',()=>{volume=Number($('volume').value)/100;if(motion&&ctx){motion.gain.gain.setTargetAtTime(volume*.065,ctx.currentTime,.12)}save()});
 $('range').addEventListener('change',()=>{const newMax=Number($('range').value);if(current>newMax||current<minFloor(newMax)){current=0;open=true;phase='open';direction=null;target=null;}max=newMax;queue=[];drawButtons();save();render()});
 $('reset').addEventListener('click',()=>{if(busy)return;unlock();queue=[];if(current===0){if(!open)void manualOpen();else announce('Ground floor')}else{queue=[0];void run()}render()});
+// Pretend alarm: hold for three seconds, release early to cancel. It never contacts anyone.
+const alarm=$('alarm'),alarmText=$('alarmText');let alarmTimeout=null,alarmHolding=false,alarmActivated=false;
+function beginAlarm(){if(alarmHolding)return;unlock();alarmHolding=true;alarmActivated=false;alarm.classList.add('holding');alarmText.textContent='HOLD…';alarmTimeout=setTimeout(()=>{if(!alarmHolding)return;alarmActivated=true;alarm.classList.remove('holding');alarm.classList.add('activated');alarmText.textContent='PRETEND';tone(485,.20,0,.20);tone(485,.20,.28,.20);},3000)}
+function endAlarm(){if(!alarmHolding)return;clearTimeout(alarmTimeout);alarmTimeout=null;alarmHolding=false;alarm.classList.remove('holding','activated');alarmText.textContent='HOLD 3s';}
+alarm.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();try{alarm.setPointerCapture(e.pointerId)}catch{}beginAlarm()});
+for(const name of ['pointerup','pointercancel','lostpointercapture','blur'])alarm.addEventListener(name,endAlarm);
+alarm.addEventListener('contextmenu',e=>e.preventDefault());
+alarm.addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='Enter')&&!e.repeat){e.preventDefault();beginAlarm()}});
+alarm.addEventListener('keyup',e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();endAlarm()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)endAlarm()});
 if(speech){speech.getVoices();}
 drawButtons();render();
 
