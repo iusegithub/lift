@@ -2,7 +2,7 @@ import {floorName,displayFloor,minFloor,floorGroups,addFloor,stepFloor,travelDir
 const $=id=>document.getElementById(id);
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 let current=0,target=null,queue=[],phase='open',direction=null,busy=false,open=true,max=20,countAloud=false,soundOn=true,volume=.45,ctx=null,motion=null;
-const DOOR_MS=2200,FLOOR_MS=1100,COUNT_FLOOR_MS=1650,SPEECH_GAP_MS=450;
+const DOOR_MS=3300,FLOOR_MS=1100,COUNT_FLOOR_MS=1650,SPEECH_GAP_MS=450;
 const speech=window.speechSynthesis;
 let preferences={};try{preferences=JSON.parse(localStorage.getItem('lift-play-preferences')||'{}')||{}}catch{}
 if([5,10,20].includes(preferences.max))max=preferences.max;
