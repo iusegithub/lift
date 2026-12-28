@@ -10,3 +10,11 @@ Serve the repository with a static web server. No dependencies or build step.
 npm test
 ## Deploy
 GitHub Pages serves the main branch root.
+
+## Brand signs
+This is an independent, fictional non-commercial play scene and is not endorsed by or affiliated with the brands. Names and logo marks identify the shops in the illustrated scenes only; the marks belong to their respective owners.
+- Coles: https://commons.wikimedia.org/wiki/File:Coles_logo.svg
+- Kmart Australia: https://commons.wikimedia.org/wiki/File:Kmart_Australia_logo.svg
+- Target Australia: https://commons.wikimedia.org/wiki/File:Target_Logo_(2).svg
+- BIG W: https://commons.wikimedia.org/wiki/File:BIG_W_wordmark.png
+- Woolworths: https://www.woolworthsgroup.com.au/au/en/who-we-are/our-brands.html (original logo artwork, cropped into emblem and wordmark for horizontal storefront display)
