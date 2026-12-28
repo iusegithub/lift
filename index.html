@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#19242d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="A calm, interactive virtual lift with tactile floor buttons and spoken announcements.">
-<title>Lift Play</title><link rel="stylesheet" href="./lift.css?v=8"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>Lift Play</title><link rel="stylesheet" href="./lift.css?v=11"><link rel="icon" href="./icon.svg" type="image/svg+xml">
 </head>
 <body>
 <main class="shell">
@@ -12,7 +12,26 @@
 <section class="elevator" aria-label="Lift cabin and current floor">
 <div class="indicator"><div class="floorSide"><span class="display-label">FLOOR</span><strong id="floor">G</strong></div><div class="direction" aria-hidden="true"><span id="arrowUp">▲</span><span id="arrowDown">▼</span></div><div class="directionText"><span id="destination">SELECT A FLOOR</span><strong id="status" role="status" aria-live="polite">Doors open</strong><div class="journey" id="journey" hidden><div class="journey-track" aria-hidden="true"><span id="journeyFill"></span></div><span id="journeyLabel"></span></div></div></div>
 <div class="door-frame" id="doorFrame" data-open="true" aria-hidden="true">
-<div class="landing"><div class="landing-sign"><span>LEVEL</span><b id="landingFloor">G</b></div></div>
+<div class="landing" id="landing"><svg class="parking-scene" viewBox="0 0 440 126" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="garageWall" x2="0" y2="1"><stop stop-color="#8f9a9d"/><stop offset="1" stop-color="#535f63"/></linearGradient><linearGradient id="garageFloor" x2="0" y2="1"><stop stop-color="#727e80"/><stop offset="1" stop-color="#3c4b52"/></linearGradient></defs>
+<rect width="440" height="126" fill="url(#garageWall)"/><path d="M0 63H440V126H0Z" fill="url(#garageFloor)"/>
+<path d="M0 7H440M0 11H440M0 61H440" stroke="#34464b" stroke-width="5"/><path d="M18 13h85m234 0h85" stroke="#fff3c4" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+<g fill="#b8c2c4"><rect x="12" y="15" width="25" height="83"/><rect x="403" y="15" width="25" height="83"/></g>
+<path d="M37 98h-25m416 0h-25" stroke="#ebcc54" stroke-width="11"/><path d="M42 65 11 125M178 65 161 125M262 65 279 125M398 65 429 125" stroke="#e5e5d1" stroke-width="3" opacity=".75"/>
+<path d="M203 113h34l-17-17z" fill="#d7dcd7" opacity=".78"/>
+<g transform="translate(49 48)" class="park-car-a">
+<ellipse cx="60" cy="62" rx="57" ry="7" fill="#1c333d" opacity=".4"/>
+<rect x="8" y="44" width="15" height="18" rx="5" fill="#202a2f"/><rect x="97" y="44" width="15" height="18" rx="5" fill="#202a2f"/>
+<path d="M20 26 31 8Q36 2 46 2h28Q84 2 89 8l12 18 9 7v17q0 8-10 8H20q-10 0-10-8V33Z" fill="#3d87aa" stroke="#283e4b" stroke-width="2" class="paint"/>
+<path d="M26 26 37 9q2-3 10-3h26q8 0 10 3l11 17Z" fill="#b9e0ea" stroke="#4c6876" stroke-width="1.8"/>
+<rect x="17" y="36" width="22" height="8" rx="3" fill="#fff6ca"/><rect x="81" y="36" width="22" height="8" rx="3" fill="#fff6ca"/><rect x="45" y="42" width="30" height="7" rx="3" fill="#263b47"/><rect x="50" y="50" width="20" height="4" rx="2" fill="#c5cbd1"/>
+</g>
+<g transform="translate(278 48)" class="park-car-b">
+<ellipse cx="60" cy="62" rx="57" ry="7" fill="#1c333d" opacity=".4"/><rect x="8" y="44" width="15" height="18" rx="5" fill="#202a2f"/><rect x="97" y="44" width="15" height="18" rx="5" fill="#202a2f"/>
+<path d="M20 26 31 8Q36 2 46 2h28Q84 2 89 8l12 18 9 7v17q0 8-10 8H20q-10 0-10-8V33Z" fill="#b56d48" stroke="#283e4b" stroke-width="2" class="paint"/>
+<path d="M26 26 37 9q2-3 10-3h26q8 0 10 3l11 17Z" fill="#b9e0ea" stroke="#4c6876" stroke-width="1.8"/>
+<rect x="17" y="36" width="22" height="8" rx="3" fill="#fff6ca"/><rect x="81" y="36" width="22" height="8" rx="3" fill="#fff6ca"/><rect x="45" y="42" width="30" height="7" rx="3" fill="#263b47"/><rect x="50" y="50" width="20" height="4" rx="2" fill="#c5cbd1"/>
+</g></svg><div class="landing-sign"><span id="landingLabel">LEVEL</span><b id="landingFloor">G</b></div></div>
 <div class="doors"><div class="door left"><span></span></div><div class="door right"><span></span></div></div>
 </div>
 </section>
@@ -24,6 +43,6 @@
 <footer><button id="settings" type="button" aria-expanded="false" aria-controls="parentSettings">⚙ Grown-up settings</button><span>NO ADS · JUST PLAY</span></footer>
 <section id="parentSettings" class="parent" hidden><h2>Grown-up settings</h2><p>Play together and let your child set the pace.</p><label><span>Floor range</span><select id="range"><option value="5">G–5 (simple)</option><option value="10">G–10 + below</option><option value="20" selected>G–20 + below</option></select></label><label><span>Count each passing floor aloud</span><input id="count" type="checkbox"></label><label><span>Sound volume</span><input id="volume" type="range" min="0" max="100" value="45" aria-label="Sound volume"></label><button id="reset" type="button">Return to ground</button><p class="note">Sound uses the device's English voice (Australian if available). The yellow alarm is pretend only. In real lifts, use the alarm only when you need help. No ads, accounts, scores or data collection. This is imaginative play, not a clinical tool.</p></section>
 </main>
-<script type="module" src="./lift.js?v=10"></script>
+<script type="module" src="./lift.js?v=11"></script>
 </body>
 </html>
